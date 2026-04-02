@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dubble-O Guide Service | Fly Fishing Chelsea, MI</title>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --sage: #6B7F5E;
+    --sage-light: #8FA67E;
+    --stone: #3D3B36;
+    --stone-light: #5C584F;
+    --bark: #4A3F35;
+    --water: #4A6670;
+    --water-light: #7BA3AD;
+    --sand: #C4B69C;
+    --sand-light: #D8CEBC;
+    --dawn: #D4896A;
+    --dawn-light: #E8A88D;
+    --white: #FEFDFB;
+    --ink: #2A2825;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--stone);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    padding: 0.75rem 2rem;
+  }
+  .nav-logo {
+    font-family: 'Vollkorn', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--bark); }
+  .nav-links { display: flex; gap: 1.75rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  nav.scrolled .nav-links a { color: var(--stone-light); }
+  .nav-links a:hover { color: var(--white); }
+  nav.scrolled .nav-links a:hover { color: var(--sage); }
+
+  /* ─── MOBILE NAV ─── */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+  .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--bark); margin: 5px 0; transition: 0.3s; }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+      flex-direction: column; background: var(--cream); padding: 5rem 2rem;
+      gap: 2rem; transition: right 0.35s ease;
+      box-shadow: -4px 0 30px rgba(0,0,0,0.08);
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a { font-size: 1rem; }
+    .nav-toggle { display: block; z-index: 101; }
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+    background: url('IMG_3777.jpeg') center center / cover no-repeat;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(42,40,37,0.85) 0%,
+      rgba(42,40,37,0.5) 40%,
+      rgba(42,40,37,0.15) 100%
+    );
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: var(--sand-light);
+    margin-bottom: 1rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero h1 {
+    font-family: 'Vollkorn', serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--sage);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border-radius: 2px;
+    transition: all 0.3s;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .hero-cta:hover { background: var(--white); color: var(--bark); transform: translateY(-1px); }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Vollkorn', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--bark);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    font-size: 1rem;
+    color: var(--stone-light);
+    line-height: 1.75;
+    max-width: 680px;
+  }
+  .section-body p + p { margin-top: 1rem; }
+
+  /* ─── WHY SECTION ─── */
+  .why { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .why-card {
+    padding: 2rem;
+    background: var(--cream);
+    border-radius: 3px;
+    border-left: 3px solid var(--sage-light);
+  }
+  .why-card h4 {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 0.75rem;
+  }
+  .why-card p {
+    font-size: 0.92rem;
+    color: var(--stone-light);
+    line-height: 1.65;
+  }
+
+  /* ─── TRIP CARDS ─── */
+  .trips { background: var(--cream); }
+  .trip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .trip-card {
+    background: var(--white);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .trip-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .trip-header {
+    padding: 1.75rem 1.75rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .trip-name {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--bark);
+    line-height: 1.25;
+  }
+  .trip-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .badge-beginner { background: rgba(107,127,94,0.18); color: var(--sage); }
+  .badge-intermediate { background: rgba(74,102,112,0.18); color: var(--water); }
+  .badge-all { background: rgba(196,182,156,0.4); color: var(--stone-light); }
+
+  .trip-body { padding: 1rem 1.75rem 1.75rem; }
+  .trip-desc {
+    font-size: 0.92rem;
+    color: var(--stone-light);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+  .trip-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .trip-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    background: rgba(107,127,94,0.08);
+    color: var(--sage);
+    border-radius: 2px;
+  }
+  .trip-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+  .trip-price {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--bark);
+  }
+  .trip-duration {
+    font-size: 0.85rem;
+    color: var(--sand);
+    font-weight: 500;
+  }
+  .trip-note {
+    font-size: 0.82rem;
+    color: var(--stone-light);
+    font-style: italic;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── LEARN ─── */
+  .learn { background: var(--white); }
+  .learn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+  @media (max-width: 768px) {
+    .learn-grid { grid-template-columns: 1fr; }
+  }
+  .learn-copy { }
+  .learn-copy p {
+    font-size: 0.95rem;
+    color: var(--stone-light);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .learn-tiers { }
+  .learn-tier {
+    padding: 1.5rem;
+    background: var(--cream);
+    border-radius: 3px;
+    margin-bottom: 1rem;
+    border-left: 3px solid var(--water-light);
+  }
+  .learn-tier h4 {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bark);
+    margin-bottom: 0.25rem;
+  }
+  .learn-tier .tier-price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--water);
+    margin-bottom: 0.5rem;
+  }
+  .learn-tier p {
+    font-size: 0.88rem;
+    color: var(--stone-light);
+    line-height: 1.6;
+  }
+
+  /* ─── WATERS ─── */
+  .waters { background: var(--cream); }
+  .water-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .water-tab {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: transparent;
+    border: 1.5px solid var(--sand);
+    color: var(--stone-light);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s;
+  }
+  .water-tab.active, .water-tab:hover {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--white);
+  }
+  .water-content { display: none; }
+  .water-content.active { display: block; }
+  .water-content h3 {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--bark);
+    margin-bottom: 0.75rem;
+  }
+  .water-content p {
+    font-size: 0.95rem;
+    color: var(--stone-light);
+    line-height: 1.7;
+    max-width: 660px;
+    margin-bottom: 1rem;
+  }
+  .species-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sp-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 0.25rem 0.6rem;
+    background: rgba(74,102,112,0.08);
+    color: var(--water);
+    border-radius: 2px;
+  }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--white); }
+
+  /* ─── GEAR ─── */
+  .gear { background: var(--cream); }
+  .gear-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 600px) {
+    .gear-list { grid-template-columns: 1fr; }
+  }
+  .gear-item h4 {
+    font-family: 'Vollkorn', serif;
+    font-size: 1.05rem;
+    color: var(--bark);
+    margin-bottom: 0.3rem;
+  }
+  .gear-item p {
+    font-size: 0.88rem;
+    color: var(--stone-light);
+    line-height: 1.6;
+  }
+
+
+  /* ─── BOOKING ─── */
+  .booking {
+    background: var(--sage);
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+  .booking .section-label { color: rgba(255,255,255,0.7); }
+  .booking h2 {
+    font-family: 'Vollkorn', serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .booking p {
+    color: rgba(255,255,255,0.8);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+  .booking-methods {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .booking-methods a {
+    font-size: 0.95rem;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    transition: border-color 0.25s;
+  }
+  .booking-methods a:hover { border-color: var(--white); }
+  .booking-btn {
+    display: inline-block;
+    background: var(--white);
+    color: var(--sage);
+    padding: 0.9rem 2.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 2px;
+    letter-spacing: 0.03em;
+    transition: all 0.3s;
+  }
+  .booking-btn:hover { background: var(--cream); transform: translateY(-1px); }
+  .booking-fine {
+    margin-top: 1.5rem;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ─── PHOTO BREAKS ─── */
+  .photo-break {
+    width: 100%;
+    height: 45vh;
+    min-height: 300px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .photo-break::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.1) 0%, rgba(245,240,232,0) 20%, rgba(245,240,232,0) 80%, rgba(245,240,232,0.1) 100%);
+  }
+  .photo-break-heron { background-image: url('IMG_3413.jpeg'); background-position: center 30%; }
+  .photo-break-popper { background-image: url('IMG_3702.jpeg'); }
+  .photo-break-client { background-image: url('IMG_9154.jpeg'); background-position: center 20%; }
+
+  /* ─── ABOUT PHOTO ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+  .about-photo {
+    width: 100%;
+    border-radius: 3px;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--sand);
+    background: var(--cream);
+  }
+  footer a { color: var(--sage); text-decoration: none; }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.will-animate {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.will-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── PRICE TABLE ─── */
+  .price-summary {
+    margin-top: 3rem;
+    background: var(--white);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+  }
+  .price-summary table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .price-summary th {
+    font-family: 'Vollkorn', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bark);
+    text-align: left;
+    padding: 1rem 1.25rem;
+    background: rgba(107,127,94,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .price-summary td {
+    font-size: 0.9rem;
+    color: var(--stone-light);
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .price-summary tr:last-child td { border-bottom: none; }
+  .price-summary .price-val {
+    font-family: 'Vollkorn', serif;
+    font-weight: 700;
+    color: var(--bark);
+    font-size: 1rem;
+  }
+  @media (max-width: 600px) {
+    .price-summary th, .price-summary td {
+      padding: 0.7rem 0.8rem;
+      font-size: 0.82rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">Dubble-O Guide Service</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#trips">Trips</a>
+    <a href="#learn">Learn</a>
+    <a href="#waters">Waters</a>
+    <a href="#about">About</a>
+    <a href="#book">Book</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Chelsea, Michigan &middot; Fly Rod Only</div>
+    <h1>Fly fishing for warm water species on lakes that don't see guides.</h1>
+    <p class="hero-desc">
+      Largemouth bass, big panfish, pike, and carp on the fly. Short, 
+      focused trips from a raft on the glacial lakes of the 
+      Waterloo and Pinckney Recreation Areas. No crowds. High catch rates. 
+      Topwater all summer.
+    </p>
+    <a href="#book" class="hero-cta">Book a Trip &rarr;</a>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="section-inner reveal">
+    <div class="section-label">Why this fishery</div>
+    <div class="section-title">Quiet water, willing fish, real results.</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <h4>Water to yourself</h4>
+        <p>These glacial kettle lakes sit inside state recreation land with no residential development and almost no boat traffic. You'll fish in quiet. It's a different pace out here.</p>
+      </div>
+      <div class="why-card">
+        <h4>Calm water, clean casts</h4>
+        <p>A stationary boat on flat water is one of the best environments to learn to cast a fly rod. You can take your time, set up on a target, and focus on presentation without fighting current.</p>
+      </div>
+      <div class="why-card">
+        <h4>High-percentage topwater</h4>
+        <p>Largemouth bass and panfish on poppers in shallow water is about as fun as fly fishing gets. These lakes are a reliable topwater fishery from late May through September.</p>
+      </div>
+      <div class="why-card">
+        <h4>Positive first experiences</h4>
+        <p>Warm water species on lakes are forgiving. They eat aggressively, they're close to structure, and they reward a decent cast. First-timers leave having caught fish and wanting to come back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO: Morning fog -->
+<div class="photo-break photo-break-heron"></div>
+
+<!-- TRIPS -->
+<section class="trips" id="trips">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Guided trips</div>
+      <div class="section-title">Short trips. Prime hours. Fish that eat.</div>
+      <div class="section-body">
+        <p>Three hours in the right window is all you need on a lake. We fish mornings and evenings from a packraft, targeting the hours that actually produce. Longer trips available when the bite warrants it. All fly gear provided.</p>
+      </div>
+    </div>
+    <div class="trip-grid">
+
+      <!-- BASS & PANFISH -->
+      <div class="trip-card reveal">
+        <div class="trip-header">
+          <div class="trip-name">Bass &amp; Panfish</div>
+          <span class="trip-badge badge-beginner">All Levels</span>
+        </div>
+        <div class="trip-body">
+          <p class="trip-desc">
+            The flagship trip. Largemouth bass on poppers and streamers, 
+            big bluegills and pumpkinseeds on small nymphs and foam spiders, 
+            with pike as a side catch. We fish weed edges, lily pads, 
+            downed timber, and shallow flats on the kettle lakes of Waterloo 
+            and Pinckney. Casting instruction built into every trip.
+          </p>
+          <div class="trip-meta">
+            <span class="trip-tag">Largemouth Bass</span>
+            <span class="trip-tag">Bluegill</span>
+            <span class="trip-tag">Northern Pike</span>
+            <span class="trip-tag">Pumpkinseed</span>
+          </div>
+          <div class="trip-footer">
+            <span class="trip-price">$200</span>
+            <span class="trip-duration">~3 hours</span>
+          </div>
+          <p class="trip-note">Morning or evening. Up to 2 anglers. Fly gear included.</p>
+        </div>
+      </div>
+
+      <!-- EXTENDED BASS -->
+      <div class="trip-card reveal">
+        <div class="trip-header">
+          <div class="trip-name">Extended Bass Trip</div>
+          <span class="trip-badge badge-all">All Levels</span>
+        </div>
+        <div class="trip-body">
+          <p class="trip-desc">
+            For the person who wants more water time. Same fishery, more 
+            lakes, more patterns, more water covered. Best for days when 
+            the bite is on and you don't want to quit, or when you want 
+            to learn a wider range of techniques including topwater, subsurface, 
+            sight fishing structure.
+          </p>
+          <div class="trip-meta">
+            <span class="trip-tag">Largemouth Bass</span>
+            <span class="trip-tag">Bluegill</span>
+            <span class="trip-tag">Northern Pike</span>
+            <span class="trip-tag">Crappie</span>
+          </div>
+          <div class="trip-footer">
+            <span class="trip-price">$300</span>
+            <span class="trip-duration">~5 hours</span>
+          </div>
+          <p class="trip-note">Early morning or evening start. Up to 2 anglers.</p>
+        </div>
+      </div>
+
+      <!-- CARP STALKING -->
+      <div class="trip-card reveal">
+        <div class="trip-header">
+          <div class="trip-name">First Light Carp Stalking</div>
+          <span class="trip-badge badge-intermediate">Intermediate+</span>
+        </div>
+        <div class="trip-body">
+          <p class="trip-desc">
+            Sight fishing for carp on the flats at dawn. This is the 
+            freshwater bonefish experience. Spotting tailing fish in 
+            skinny water, making one clean cast, and holding on. You need 
+            to be able to cast 40+ feet accurately and handle a 7- or 
+            8-weight rod. Not a beginner trip. Absolutely addictive.
+          </p>
+          <div class="trip-meta">
+            <span class="trip-tag">Common Carp</span>
+            <span class="trip-tag">Sight Fishing</span>
+            <span class="trip-tag">Wade &amp; Stalk</span>
+          </div>
+          <div class="trip-footer">
+            <span class="trip-price">$225</span>
+            <span class="trip-duration">~3 hours</span>
+          </div>
+          <p class="trip-note">First light start. Wading or from the raft. 1&ndash;2 anglers.</p>
+        </div>
+      </div>
+
+      <!-- LESSON + FISH COMBO -->
+      <div class="trip-card reveal">
+        <div class="trip-header">
+          <div class="trip-name">Learn &amp; Fish Combo</div>
+          <span class="trip-badge badge-beginner">Beginner</span>
+        </div>
+        <div class="trip-body">
+          <p class="trip-desc">
+            Start on land with a casting lesson covering grip, stance, basic 
+            cast, roll cast. Once you can put the fly where it needs to go, 
+            we get on the water and fish. The best way for a first-timer 
+            to go from zero to catching fish in a single session.
+          </p>
+          <div class="trip-meta">
+            <span class="trip-tag">Casting Lesson</span>
+            <span class="trip-tag">On-Water Fishing</span>
+            <span class="trip-tag">All Gear Included</span>
+          </div>
+          <div class="trip-footer">
+            <span class="trip-price">$250</span>
+            <span class="trip-duration">~4 hours</span>
+          </div>
+          <p class="trip-note">~1hr land lesson + ~3hr guided trip. Up to 2 anglers.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PRICE SUMMARY TABLE -->
+    <div class="price-summary reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Trip</th>
+            <th>Duration</th>
+            <th>Rate</th>
+            <th>Level</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Bass &amp; Panfish</td>
+            <td>~3 hours</td>
+            <td class="price-val">$200</td>
+            <td>All levels</td>
+          </tr>
+          <tr>
+            <td>Extended Bass</td>
+            <td>~5 hours</td>
+            <td class="price-val">$300</td>
+            <td>All levels</td>
+          </tr>
+          <tr>
+            <td>First Light Carp Stalking</td>
+            <td>~3 hours</td>
+            <td class="price-val">$225</td>
+            <td>Intermediate+</td>
+          </tr>
+          <tr>
+            <td>Learn &amp; Fish Combo</td>
+            <td>~4 hours</td>
+            <td class="price-val">$250</td>
+            <td>Beginner</td>
+          </tr>
+          <tr>
+            <td>Casting Lesson Only</td>
+            <td>~2 hours</td>
+            <td class="price-val">$100</td>
+            <td>Beginner</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO: Bass on popper -->
+<div class="photo-break photo-break-popper"></div>
+
+<!-- LEARN -->
+<section class="learn" id="learn">
+  <div class="section-inner reveal">
+    <div class="section-label">Learn to fly fish</div>
+    <div class="section-title">Casting lessons and on-water instruction</div>
+    <div class="learn-grid">
+      <div class="learn-copy">
+        <p>
+          Every guided trip includes instruction. I'll work on your cast, 
+          your presentation, fly selection, reading water, knots, and 
+          rigging the entire time. You'll leave a better angler than 
+          when you showed up.
+        </p>
+        <p>
+          Standalone lessons start on the grass and move to the water. 
+          You'll learn grip, stance, the basic overhead cast, and the 
+          roll cast. If you already cast and want to refine your double 
+          haul, accuracy, distance, or casting in wind, we can do that too.
+        </p>
+        <p>
+          All fly gear provided. Rods, reels, leaders, tippet, flies. 
+          Just bring your Michigan fishing license, water, sunscreen, 
+          and polarized sunglasses if you have them.
+        </p>
+      </div>
+      <div class="learn-tiers">
+        <div class="learn-tier">
+          <h4>Casting Lesson</h4>
+          <div class="tier-price">$100 &middot; ~2 hours</div>
+          <p>Land-based instruction. Grip, stance, basic cast, roll cast. Great for someone who's never touched a fly rod and wants to learn before booking a trip.</p>
+        </div>
+        <div class="learn-tier">
+          <h4>Learn &amp; Fish Combo</h4>
+          <div class="tier-price">$250 &middot; ~4 hours</div>
+          <p>Casting lesson on land, then straight onto the water to fish. The best first experience. You learn the fundamentals, then immediately apply them catching real fish.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WATERS -->
+<section class="waters" id="waters">
+  <div class="section-inner reveal">
+    <div class="section-label">The water</div>
+    <div class="section-title">Glacial lakes, chain lakes, and zero guide traffic.</div>
+
+    <div class="water-tabs">
+      <button class="water-tab active" data-water="0">Waterloo Rec Area</button>
+      <button class="water-tab" data-water="1">Pinckney Rec Area</button>
+    </div>
+
+    <div class="water-content active" data-water="0">
+      <h3>Waterloo Recreation Area</h3>
+      <p>
+        20,000 acres of glacial kettle lakes surrounded by hardwoods and 
+        marsh. Mill Lake, Crooked Lake, Big Portage, Cedar Lake, and the 
+        Winnewana Impoundment all fish differently and all hold quality 
+        warm water species. Weed edges, lily pads, submerged timber, 
+        shallow flats. Classic largemouth structure everywhere.
+      </p>
+      <p>
+        I've fished these lakes for a decade. I know which weedlines 
+        hold fish in June and which points turn on in October.
+      </p>
+      <div class="species-tags">
+        <span class="sp-tag">Largemouth Bass</span>
+        <span class="sp-tag">Bluegill</span>
+        <span class="sp-tag">Northern Pike</span>
+        <span class="sp-tag">Black Crappie</span>
+        <span class="sp-tag">Pumpkinseed</span>
+        <span class="sp-tag">Carp</span>
+      </div>
+    </div>
+
+    <div class="water-content" data-water="1">
+      <h3>Pinckney Recreation Area</h3>
+      <p>
+        11,000 acres of connected lakes, moraines, and swampy lowlands. 
+        The chain of lakes running through Hell, MI is a paddler's fly 
+        fishery. Silver Lake, Halfmoon, Bruin, Hiland, South Lake. Redear 
+        sunfish mixed in with bull bluegills. Bass on every weedline. Pike 
+        in the channels between lakes on big articulated streamers.
+      </p>
+      <div class="species-tags">
+        <span class="sp-tag">Largemouth Bass</span>
+        <span class="sp-tag">Redear Sunfish</span>
+        <span class="sp-tag">Bluegill</span>
+        <span class="sp-tag">Northern Pike</span>
+        <span class="sp-tag">Yellow Perch</span>
+        <span class="sp-tag">Carp</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO: Happy angler -->
+<div class="photo-break photo-break-client"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner reveal">
+    <div class="section-label">Your guide</div>
+    <div class="section-title">Home water advantage</div>
+    <div class="about-grid">
+      <div class="section-body">
+        <p>
+          I'm Neall. I fish these lakes year-round and guide from a 
+          raft. Stable, quiet, and perfect for getting into skinny water 
+          where bass boats can't go. Fly fishing only.
+        </p>
+        <p>
+          I've spent a decade learning these waters. I know which lakes fish 
+          best on a given wind, which flats hold carp at first light, and 
+          which weed edges are holding fish in July versus October. 
+          I'll put you on the right water for the day.
+        </p>
+        <p>
+          I'm especially focused on making this a great experience for people 
+          who are new to fly fishing. Learning to cast at structure from a 
+          stationary boat on a calm lake, targeting fish that are willing to 
+          eat. That's how you build confidence and actually enjoy the sport 
+          from day one.
+        </p>
+      </div>
+      <img src="IMG_2886.jpeg" alt="Neall with a largemouth bass at dusk" class="about-photo">
+    </div>
+  </div>
+</section>
+
+<!-- GEAR / WHAT TO BRING -->
+<section class="gear">
+  <div class="section-inner reveal">
+    <div class="section-label">What's included &amp; what to bring</div>
+    <div class="section-title">I bring the gear. You bring the license.</div>
+    <div class="gear-list">
+      <div class="gear-item">
+        <h4>Included</h4>
+        <p>Fly rods, reels, leaders, tippet, and flies appropriate for the trip. The raft. All terminal tackle. Water.</p>
+      </div>
+      <div class="gear-item">
+        <h4>You bring</h4>
+        <p>Valid Michigan fishing license. Polarized sunglasses. Sunscreen. Hat. Dress for the weather. Snacks if you want them.</p>
+      </div>
+      <div class="gear-item">
+        <h4>Season</h4>
+        <p>Late May through October. Morning and evening trips. Carp stalking trips run dawn through mid-morning, late May through September.</p>
+      </div>
+      <div class="gear-item">
+        <h4>Cancellations</h4>
+        <p>No deposit required until we've talked. Weather cancellations rescheduled at no charge. 48-hour cancellation notice appreciated.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="section-inner">
+    <div class="section-label">Book a trip</div>
+    <h2>Reach out. Let's get on the water.</h2>
+    <p>
+      Send an email or text to check availability, ask questions, or 
+      lock in a date. I'll get back to you within 24 hours.
+    </p>
+    <div class="booking-methods">
+      <a href="mailto:fish@dubbleodesign.co">fish@dubbleodesign.co</a>
+      <a href="tel:+1XXXXXXXXXX">Call / Text</a>
+    </div>
+    <a href="mailto:fish@dubbleodesign.co" class="booking-btn">Send an Inquiry</a>
+    <div class="booking-fine">Season: Late May &ndash; October &middot; All fly gear provided &middot; Michigan fishing license required</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Dubble-O Guide Service &middot; Chelsea, Michigan &middot; <a href="https://dubbleodesign.co">dubbleodesign.co</a></p>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile nav toggle
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => links.classList.remove('open'));
+  });
+
+  // Scroll reveal (progressive enhancement)
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    reveals.forEach(el => el.classList.add('will-animate'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+    reveals.forEach(el => observer.observe(el));
+    // Fallback: make everything visible after 2s in case observer doesn't fire
+    setTimeout(() => {
+      reveals.forEach(el => el.classList.add('visible'));
+    }, 2000);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href
